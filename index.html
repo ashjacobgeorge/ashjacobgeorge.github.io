@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ashish Jacob George — Senior DevOps & AI Infrastructure Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:    #1b2a3b;
+    --navy2:   #243447;
+    --navy3:   #0f1c28;
+    --accent:  #3b9ede;
+    --accent2: #7eb8d4;
+    --gold:    #f0a500;
+    --white:   #ffffff;
+    --offwhite:#f4f8fc;
+    --text:    #1a1a2e;
+    --muted:   #64748b;
+    --card:    #ffffff;
+    --border:  #e2eaf3;
+    --green:   #22c55e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--offwhite);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(27,42,59,0.97);
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 48px;
+    height: 60px;
+    border-bottom: 1px solid rgba(126,184,212,0.15);
+  }
+
+  .nav-logo {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent2);
+    letter-spacing: 0.5px;
+  }
+
+  .nav-logo span { color: var(--gold); }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    transition: color 0.2s;
+    letter-spacing: 0.3px;
+  }
+
+  .nav-links a:hover { color: var(--accent2); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--navy3) 0%, var(--navy) 50%, var(--navy2) 100%);
+    display: flex;
+    align-items: center;
+    padding: 100px 48px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Subtle grid background */
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(59,158,222,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(59,158,222,0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  /* Glow */
+  .hero::after {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(59,158,222,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-content {
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 100%;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--accent);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    width: 32px; height: 1px;
+    background: var(--accent);
+  }
+
+  .hero h1 {
+    font-size: clamp(42px, 6vw, 72px);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.05;
+    letter-spacing: -2px;
+    margin-bottom: 8px;
+  }
+
+  .hero h1 .highlight {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--accent2);
+  }
+
+  .hero-subtitle {
+    font-size: clamp(16px, 2vw, 20px);
+    font-weight: 400;
+    color: var(--accent2);
+    margin-bottom: 28px;
+    letter-spacing: 0.3px;
+  }
+
+  .hero-desc {
+    font-size: 16px;
+    color: rgba(255,255,255,0.65);
+    max-width: 560px;
+    line-height: 1.7;
+    margin-bottom: 40px;
+  }
+
+  .hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 44px;
+  }
+
+  .hero-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 4px;
+    border: 1px solid rgba(59,158,222,0.3);
+    color: var(--accent2);
+    background: rgba(59,158,222,0.07);
+    letter-spacing: 0.5px;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 28px;
+    background: var(--accent);
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: all 0.2s;
+    letter-spacing: 0.3px;
+  }
+
+  .btn-primary:hover {
+    background: #2d8bc9;
+    transform: translateY(-1px);
+  }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 28px;
+    border: 1px solid rgba(126,184,212,0.4);
+    color: var(--accent2);
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: all 0.2s;
+    letter-spacing: 0.3px;
+  }
+
+  .btn-outline:hover {
+    border-color: var(--accent2);
+    background: rgba(126,184,212,0.08);
+    transform: translateY(-1px);
+  }
+
+  .hero-status {
+    margin-top: 48px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+  }
+
+  .status-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 0 3px rgba(34,197,94,0.2);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 3px rgba(34,197,94,0.2); }
+    50% { box-shadow: 0 0 0 6px rgba(34,197,94,0.1); }
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: 88px 48px;
+  }
+
+  .section-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-size: clamp(28px, 3.5vw, 40px);
+    font-weight: 800;
+    color: var(--navy);
+    letter-spacing: -1px;
+    margin-bottom: 48px;
+    line-height: 1.1;
+  }
+
+  /* ── STATS ── */
+  #stats {
+    background: var(--navy);
+    padding: 64px 48px;
+  }
+
+  .stats-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    background: rgba(126,184,212,0.1);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .stat-card {
+    background: var(--navy2);
+    padding: 36px 28px;
+    text-align: center;
+    transition: background 0.2s;
+  }
+
+  .stat-card:hover { background: #2a3f57; }
+
+  .stat-number {
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--white);
+    letter-spacing: -1px;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .stat-number span { color: var(--accent); }
+
+  .stat-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--accent2);
+    letter-spacing: 0.5px;
+    line-height: 1.4;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: var(--white); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 72px;
+    align-items: start;
+  }
+
+  .about-text p {
+    font-size: 16px;
+    color: #444;
+    line-height: 1.8;
+    margin-bottom: 20px;
+  }
+
+  .about-text p strong { color: var(--navy); }
+
+  .about-facts {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .fact-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px;
+    background: var(--offwhite);
+    border-radius: 8px;
+    border-left: 3px solid var(--accent);
+  }
+
+  .fact-icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+
+  .fact-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 2px;
+  }
+
+  .fact-desc { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+  /* ── SKILLS ── */
+  #skills { background: var(--offwhite); }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .skill-card {
+    background: var(--white);
+    border-radius: 10px;
+    padding: 24px;
+    border: 1px solid var(--border);
+    transition: all 0.2s;
+  }
+
+  .skill-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(59,158,222,0.1);
+  }
+
+  .skill-card-icon { font-size: 24px; margin-bottom: 12px; }
+
+  .skill-card-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 12px;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .skill-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    padding: 3px 9px;
+    border-radius: 4px;
+    background: var(--offwhite);
+    color: var(--navy);
+    border: 1px solid var(--border);
+    font-weight: 500;
+  }
+
+  .skill-tag.hot {
+    background: rgba(59,158,222,0.08);
+    border-color: rgba(59,158,222,0.3);
+    color: #1a6fa0;
+  }
+
+  /* ── PROJECT ── */
+  #project { background: var(--white); }
+
+  .project-card {
+    background: var(--navy);
+    border-radius: 16px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .project-content { padding: 52px 48px; }
+
+  .project-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--accent);
+    background: rgba(59,158,222,0.1);
+    border: 1px solid rgba(59,158,222,0.25);
+    border-radius: 4px;
+    padding: 4px 12px;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .project-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 16px;
+    letter-spacing: -0.5px;
+  }
+
+  .project-desc {
+    font-size: 15px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.75;
+    margin-bottom: 28px;
+  }
+
+  .project-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 32px;
+  }
+
+  .tech-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    background: rgba(255,255,255,0.07);
+    color: var(--accent2);
+    border: 1px solid rgba(126,184,212,0.2);
+  }
+
+  .project-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: none;
+    transition: gap 0.2s;
+  }
+
+  .project-link:hover { gap: 12px; }
+
+  .project-visual {
+    background: var(--navy3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .project-visual::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(59,158,222,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(59,158,222,0.06) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  .cluster-diagram {
+    position: relative;
+    z-index: 1;
+    width: 240px;
+    height: 240px;
+  }
+
+  /* Simple k8s cluster visual */
+  .node {
+    position: absolute;
+    width: 56px; height: 56px;
+    border-radius: 10px;
+    background: rgba(59,158,222,0.15);
+    border: 1px solid rgba(59,158,222,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .node.master { top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(59,158,222,0.25); border-color: var(--accent); animation: none; font-size: 26px; }
+  .node.w1 { top: 8px; left: 50%; transform: translateX(-50%); animation-delay: 0s; }
+  .node.w2 { bottom: 8px; left: 50%; transform: translateX(-50%); animation-delay: 0.5s; }
+  .node.w3 { top: 50%; left: 8px; transform: translateY(-50%); animation-delay: 1s; }
+  .node.w4 { top: 50%; right: 8px; transform: translateY(-50%); animation-delay: 1.5s; }
+
+  .node-label {
+    position: absolute;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    color: var(--accent2);
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .node-label.ml { top: calc(50% + 40px); left: 50%; transform: translateX(-50%); }
+  .node-label.l1 { top: 68px; left: 50%; transform: translateX(-50%); }
+  .node-label.l2 { bottom: 68px; left: 50%; transform: translateX(-50%); }
+  .node-label.l3 { top: 50%; left: 68px; transform: translateY(-50%) rotate(-90deg); }
+  .node-label.l4 { top: 50%; right: 60px; transform: translateY(-50%) rotate(90deg); }
+
+  @keyframes float {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-4px); }
+  }
+
+  /* ── EXPERIENCE TIMELINE ── */
+  #experience { background: var(--offwhite); }
+
+  .timeline {
+    position: relative;
+    padding-left: 32px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 8px; bottom: 8px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--accent), var(--navy));
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 36px;
+    padding-left: 28px;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -37px; top: 6px;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--offwhite);
+    box-shadow: 0 0 0 2px var(--accent);
+  }
+
+  .timeline-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .timeline-company {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--navy);
+  }
+
+  .timeline-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--accent);
+    background: rgba(59,158,222,0.08);
+    padding: 3px 10px;
+    border-radius: 4px;
+  }
+
+  .timeline-role {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  .timeline-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .timeline-bullets li {
+    font-size: 14px;
+    color: #4a5568;
+    line-height: 1.6;
+    padding-left: 16px;
+    position: relative;
+  }
+
+  .timeline-bullets li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 10px;
+    top: 4px;
+  }
+
+  /* ── CERTS ── */
+  #certs { background: var(--navy); padding: 88px 48px; }
+
+  #certs .section-title { color: var(--white); }
+  #certs .section-label { color: var(--accent); }
+
+  .certs-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+
+  .cert-card {
+    background: var(--navy2);
+    border-radius: 10px;
+    padding: 24px 20px;
+    border: 1px solid rgba(126,184,212,0.12);
+    transition: all 0.2s;
+    text-align: center;
+  }
+
+  .cert-card:hover {
+    border-color: rgba(59,158,222,0.4);
+    transform: translateY(-2px);
+  }
+
+  .cert-icon { font-size: 28px; margin-bottom: 10px; }
+
+  .cert-name {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.4;
+    margin-bottom: 4px;
+  }
+
+  .cert-issuer {
+    font-size: 11px;
+    color: var(--accent2);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--white); }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+  }
+
+  .contact-text h2 {
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--navy);
+    letter-spacing: -1px;
+    margin-bottom: 16px;
+    line-height: 1.1;
+  }
+
+  .contact-text p {
+    font-size: 16px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 32px;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 20px;
+    background: var(--offwhite);
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .contact-link:hover {
+    border-color: var(--accent);
+    background: rgba(59,158,222,0.04);
+    transform: translateX(4px);
+  }
+
+  .contact-link-icon { font-size: 20px; }
+
+  .contact-link-text { font-size: 14px; font-weight: 600; color: var(--navy); }
+  .contact-link-sub { font-size: 12px; color: var(--muted); }
+
+  .website-soon {
+    padding: 40px;
+    background: linear-gradient(135deg, var(--navy), var(--navy2));
+    border-radius: 16px;
+    text-align: center;
+    border: 1px solid rgba(126,184,212,0.15);
+  }
+
+  .website-soon-icon { font-size: 48px; margin-bottom: 16px; }
+
+  .website-soon h3 {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .website-soon p {
+    font-size: 14px;
+    color: var(--accent2);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy3);
+    padding: 28px 48px;
+    text-align: center;
+  }
+
+  .footer-text {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: rgba(255,255,255,0.3);
+  }
+
+  .footer-text a { color: var(--accent2); text-decoration: none; }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    section { padding: 64px 20px; }
+    .hero { padding: 100px 20px 64px; }
+    .about-grid, .contact-grid, .project-card { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    .certs-grid { grid-template-columns: 1fr 1fr; }
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+    .project-visual { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">ashish<span>.</span>george</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#project">Project</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#certs">Certs</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-eyebrow">Senior DevOps · Platform · AI Infrastructure</div>
+    <h1>Ashish Jacob<br><span class="highlight">George</span></h1>
+    <div class="hero-subtitle">18+ Years Engineering Infrastructure at Scale</div>
+    <p class="hero-desc">
+      I design, automate, and operate large-scale Linux, Kubernetes, and GPU infrastructure
+      across mission-critical financial and enterprise SaaS environments.
+      Currently exploring the frontier of AI infrastructure with hands-on GPU/Kubernetes labs.
+    </p>
+    <div class="hero-tags">
+      <span class="hero-tag">Kubernetes</span>
+      <span class="hero-tag">Terraform</span>
+      <span class="hero-tag">NVIDIA GPU Operator</span>
+      <span class="hero-tag">Splunk</span>
+      <span class="hero-tag">AWS · GCP</span>
+      <span class="hero-tag">Python · Bash</span>
+      <span class="hero-tag">Pure Storage</span>
+    </div>
+    <div class="hero-ctas">
+      <a href="https://linkedin.com/in/ashishjacobgeorge" target="_blank" class="btn-primary">
+        Connect on LinkedIn →
+      </a>
+      <a href="https://github.com/ashjacobgeorge" target="_blank" class="btn-outline">
+        View GitHub
+      </a>
+    </div>
+    <div class="hero-status">
+      <div class="status-dot"></div>
+      Open to Senior DevOps, Platform Engineering, SRE & AI Infrastructure roles · Green Card Holder
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="stats">
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-number">9<span>K+</span></div>
+      <div class="stat-label">RHEL Linux Instances<br>Managed at AIB Bank</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">14<span>-node</span></div>
+      <div class="stat-label">Splunk Cluster Built<br>from Scratch at AIB</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">99.<span>99%</span></div>
+      <div class="stat-label">Kubernetes Availability<br>at Workday</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">40<span>%</span></div>
+      <div class="stat-label">Faster Provisioning<br>Across 5,000+ Servers</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner fade-in">
+    <div class="section-label">About Me</div>
+    <div class="section-title">Infrastructure engineer.<br>AI explorer. Builder.</div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          With <strong>18+ years</strong> in the industry, I've designed and operated infrastructure that banks, financial exchanges, and global SaaS companies rely on every day. My career spans Workday, IBM, AIB Bank, SAP, Verizon — always in the engine room, keeping things running reliably at scale.
+        </p>
+        <p>
+          I care deeply about <strong>automation that eliminates toil</strong>, observability that tells the real story, and infrastructure that's built to survive. I've managed estates of 9,000+ Linux servers, built Splunk clusters from nothing, and run Kubernetes in production where downtime means real consequences.
+        </p>
+        <p>
+          More recently I've been diving into <strong>AI infrastructure</strong> — earning the NVIDIA NCA-AIIO certification and building a GPU Kubernetes lab at home to get hands-on with what's coming next.
+        </p>
+      </div>
+      <div class="about-facts">
+        <div class="fact-row">
+          <div class="fact-icon">📍</div>
+          <div>
+            <div class="fact-title">Based in Fayetteville, NC</div>
+            <div class="fact-desc">Green Card Holder · Open to remote & hybrid roles across the US</div>
+          </div>
+        </div>
+        <div class="fact-row">
+          <div class="fact-icon">🏦</div>
+          <div>
+            <div class="fact-title">Deep Financial Sector Experience</div>
+            <div class="fact-desc">AIB Bank, KBC Bank, MEMX — regulated, high-stakes environments</div>
+          </div>
+        </div>
+        <div class="fact-row">
+          <div class="fact-icon">🤖</div>
+          <div>
+            <div class="fact-title">NVIDIA NCA-AIIO Certified</div>
+            <div class="fact-desc">GPU infrastructure, CUDA, MIG, AI inference on Kubernetes</div>
+          </div>
+        </div>
+        <div class="fact-row">
+          <div class="fact-icon">🔧</div>
+          <div>
+            <div class="fact-title">Hands-on at Every Level</div>
+            <div class="fact-desc">From rack-and-stack to Kubernetes cluster design to architecture strategy</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner fade-in">
+    <div class="section-label">Technical Skills</div>
+    <div class="section-title">The full stack<br>of infrastructure.</div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-card-icon">☸️</div>
+        <div class="skill-card-title">Kubernetes & Containers</div>
+        <div class="skill-tags">
+          <span class="skill-tag hot">Kubernetes</span>
+          <span class="skill-tag hot">Docker</span>
+          <span class="skill-tag hot">Helm</span>
+          <span class="skill-tag hot">ArgoCD</span>
+          <span class="skill-tag">GitOps</span>
+          <span class="skill-tag">kubeadm</span>
+          <span class="skill-tag">EKS</span>
+          <span class="skill-tag">Argo Workflows</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-icon">🤖</div>
+        <div class="skill-card-title">AI / GPU Infrastructure</div>
+        <div class="skill-tags">
+          <span class="skill-tag hot">NVIDIA GPU Operator</span>
+          <span class="skill-tag hot">CUDA</span>
+          <span class="skill-tag hot">MIG</span>
+          <span class="skill-tag hot">DCGM Exporter</span>
+          <span class="skill-tag">Model Serving</span>
+          <span class="skill-tag">AI Inference</span>
+          <span class="skill-tag">NVIDIA AI Enterprise</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-icon">☁️</div>
+        <div class="skill-card-title">Cloud Platforms</div>
+        <div class="skill-tags">
+          <span class="skill-tag hot">AWS</span>
+          <span class="skill-tag hot">GCP</span>
+          <span class="skill-tag">EC2</span>
+          <span class="skill-tag">EKS</span>
+          <span class="skill-tag">OpenStack</span>
+          <span class="skill-tag">Proxmox</span>
+          <span class="skill-tag">VMware</span>
+          <span class="skill-tag">KVM</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-icon">⚙️</div>
+        <div class="skill-card-title">Automation & IaC</div>
+        <div class="skill-tags">
+          <span class="skill-tag hot">Terraform</span>
+          <span class="skill-tag hot">Ansible</span>
+          <span class="skill-tag hot">Python</span>
+          <span class="skill-tag">Chef</span>
+          <span class="skill-tag">Puppet</span>
+          <span class="skill-tag">Jenkins</span>
+          <span class="skill-tag">GitLab CI</span>
+          <span class="skill-tag">Bash</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-icon">📊</div>
+        <div class="skill-card-title">Observability</div>
+        <div class="skill-tags">
+          <span class="skill-tag hot">Splunk</span>
+          <span class="skill-tag hot">Prometheus</span>
+          <span class="skill-tag hot">Grafana</span>
+          <span class="skill-tag">ELK Stack</span>
+          <span class="skill-tag">InfluxDB</span>
+          <span class="skill-tag">Nagios</span>
+          <span class="skill-tag">DCGM</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-icon">🐧</div>
+        <div class="skill-card-title">Linux & Storage</div>
+        <div class="skill-tags">
+          <span class="skill-tag hot">RHEL</span>
+          <span class="skill-tag hot">Ubuntu</span>
+          <span class="skill-tag">Solaris</span>
+          <span class="skill-tag">Pure Storage</span>
+          <span class="skill-tag">PXE/MAAS</span>
+          <span class="skill-tag">LVM / ZFS</span>
+          <span class="skill-tag">CIS Hardening</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED PROJECT -->
+<section id="project">
+  <div class="section-inner fade-in">
+    <div class="section-label">Featured Project</div>
+    <div class="section-title" style="margin-bottom: 32px;">Built to learn.<br>Ready for production.</div>
+    <div class="project-card">
+      <div class="project-content">
+        <div class="project-badge">⭐ Personal Lab · Open Source</div>
+        <div class="project-title">gpu-kubernetes-lab</div>
+        <p class="project-desc">
+          A 4-node Kubernetes cluster built on Apple M4 hardware using kubeadm — exploring GPU scheduling,
+          multi-tenant workloads, and the full NVIDIA AI infrastructure stack.
+          Built to get hands-on with what AI infrastructure looks like in production.
+        </p>
+        <div class="project-tech">
+          <span class="tech-tag">kubeadm</span>
+          <span class="tech-tag">NVIDIA GPU Operator</span>
+          <span class="tech-tag">CUDA</span>
+          <span class="tech-tag">MIG</span>
+          <span class="tech-tag">DCGM Exporter</span>
+          <span class="tech-tag">Prometheus</span>
+          <span class="tech-tag">Grafana</span>
+          <span class="tech-tag">Apple M4</span>
+        </div>
+        <a href="https://github.com/ashjacobgeorge/gpu-kubernetes-lab" target="_blank" class="project-link">
+          View on GitHub →
+        </a>
+      </div>
+      <div class="project-visual">
+        <div class="cluster-diagram">
+          <div class="node master">☸️</div>
+          <div class="node w1">🖥️</div>
+          <div class="node w2">🖥️</div>
+          <div class="node w3">🖥️</div>
+          <div class="node w4">🖥️</div>
+          <div class="node-label ml">control-plane</div>
+          <div class="node-label l1">worker-1</div>
+          <div class="node-label l2">worker-2</div>
+          <div class="node-label l3">worker-3</div>
+          <div class="node-label l4">worker-4</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-inner fade-in">
+    <div class="section-label">Experience</div>
+    <div class="section-title">18 years.<br>Many environments.</div>
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-header">
+          <div class="timeline-company">MEMX</div>
+          <div class="timeline-date">Aug 2025 – Present</div>
+        </div>
+        <div class="timeline-role">DevOps Engineer · New York, NY (Remote)</div>
+        <ul class="timeline-bullets">
+          <li>Design and operate Ubuntu Linux infrastructure using MAAS, Terraform, Ansible, Jenkins & Proxmox for a low-latency financial exchange.</li>
+          <li>Manage enterprise Pure Storage infrastructure supporting business-critical, low-latency production services.</li>
+          <li>Support Kubernetes platform operations, CI/CD pipelines, and Git-based release workflows.</li>
+          <li>Build observability solutions using Splunk, Prometheus, and Grafana.</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-header">
+          <div class="timeline-company">Workday</div>
+          <div class="timeline-date">Jan 2022 – Jun 2025</div>
+        </div>
+        <div class="timeline-role">Senior Infrastructure / Cloud / Kubernetes Specialist · Dublin, Ireland</div>
+        <ul class="timeline-bullets">
+          <li>Operated production Kubernetes clusters at 99.99% availability supporting enterprise SaaS workloads.</li>
+          <li>Drove 40% reduction in provisioning effort across 5,000+ Linux servers via Terraform & Ansible.</li>
+          <li>Built Python-based log parsing automation accelerating root-cause identification across distributed systems.</li>
+          <li>Managed AWS & GCP cloud environments; implemented Helm & ArgoCD for GitOps-based deployments.</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-header">
+          <div class="timeline-company">IBM</div>
+          <div class="timeline-date">Oct 2021 – Jan 2022</div>
+        </div>
+        <div class="timeline-role">Site Reliability Engineer · Dublin, Ireland (Contract)</div>
+        <ul class="timeline-bullets">
+          <li>Contributed to building Kubernetes infrastructure into IBM Cloud; managed Linux systems within IBM Cloud environments.</li>
+          <li>Applied SRE practices — incident response, RCA, and reliability improvements across cloud-hosted infrastructure.</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-header">
+          <div class="timeline-company">AIB Bank</div>
+          <div class="timeline-date">Apr 2017 – Oct 2021</div>
+        </div>
+        <div class="timeline-role">Senior Infrastructure Architect & Cloud Engineer · Dublin, Ireland</div>
+        <ul class="timeline-bullets">
+          <li>Architected and built a 14-node enterprise Splunk cluster from scratch — 6 Search Heads + 8 Indexers.</li>
+          <li>Implemented, configured and supported 9,000+ RHEL Linux instances across private data centre environments.</li>
+          <li>Created and managed Azure Cloud infrastructure; wrote Ansible playbooks automating Splunk forwarder deployment.</li>
+          <li>Served as Infrastructure Architect — led cross-functional projects, produced HLD/LLD, drove vendor POC and selection.</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-header">
+          <div class="timeline-company">Earlier Roles</div>
+          <div class="timeline-date">2008 – 2017</div>
+        </div>
+        <div class="timeline-role">KBC Bank · SAP · AIB (Consultant) · EIR · Verizon · Axis Solutions</div>
+        <ul class="timeline-bullets">
+          <li>Senior Cloud Systems Engineer at SAP managing 8,000+ Linux & Windows instances.</li>
+          <li>Data Centre Build & Implementation Engineer at EIR — infrastructure design, HLD/LLD, Solaris & Linux.</li>
+          <li>Lead Security Engineer (IAM) at Verizon Business supporting global PKI infrastructure.</li>
+        </ul>
+      </div>
+
+    </div>
+    <div style="margin-top: 24px; font-size: 13px; color: var(--muted); font-style: italic; border-left: 3px solid var(--accent); padding-left: 12px;">
+      For full role details and recommendations visit
+      <a href="https://linkedin.com/in/ashishjacobgeorge" target="_blank" style="color: var(--accent);">linkedin.com/in/ashishjacobgeorge</a>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certs">
+  <div class="section-inner fade-in">
+    <div class="section-label">Certifications</div>
+    <div class="section-title">Verified expertise.</div>
+    <div class="certs-grid">
+      <div class="cert-card">
+        <div class="cert-icon">🟢</div>
+        <div class="cert-name">NVIDIA Certified Associate – AI Infrastructure & Operations</div>
+        <div class="cert-issuer">NCA-AIIO · NVIDIA</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🟣</div>
+        <div class="cert-name">HashiCorp Terraform Associate</div>
+        <div class="cert-issuer">HashiCorp</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🔵</div>
+        <div class="cert-name">Google Associate Cloud Engineer</div>
+        <div class="cert-issuer">Google Cloud</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🔴</div>
+        <div class="cert-name">Red Hat Certified System Administrator</div>
+        <div class="cert-issuer">RHCSA · Red Hat</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🟡</div>
+        <div class="cert-name">VMware Certified Professional</div>
+        <div class="cert-issuer">VCP · VMware</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🔷</div>
+        <div class="cert-name">Cisco Certified Network Associate</div>
+        <div class="cert-issuer">CCNA · Cisco</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">☀️</div>
+        <div class="cert-name">Sun Solaris System & Network Administrator</div>
+        <div class="cert-issuer">Sun / Oracle</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🪟</div>
+        <div class="cert-name">Microsoft Certified IT Professional</div>
+        <div class="cert-issuer">MCITP · Microsoft</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner fade-in">
+    <div class="contact-grid">
+      <div class="contact-text">
+        <div class="section-label">Get In Touch</div>
+        <h2>Let's build something reliable.</h2>
+        <p>Open to Senior DevOps, Platform Engineering, SRE, and AI Infrastructure roles across the US. Green Card Holder — no sponsorship needed.</p>
+        <div class="contact-links">
+          <a href="mailto:jacob.computerjobs@gmail.com" class="contact-link">
+            <span class="contact-link-icon">✉️</span>
+            <div>
+              <div class="contact-link-text">jacob.computerjobs@gmail.com</div>
+              <div class="contact-link-sub">Best way to reach me</div>
+            </div>
+          </a>
+          <a href="https://linkedin.com/in/ashishjacobgeorge" target="_blank" class="contact-link">
+            <span class="contact-link-icon">💼</span>
+            <div>
+              <div class="contact-link-text">linkedin.com/in/ashishjacobgeorge</div>
+              <div class="contact-link-sub">Full work history & recommendations</div>
+            </div>
+          </a>
+          <a href="https://github.com/ashjacobgeorge" target="_blank" class="contact-link">
+            <span class="contact-link-icon">🐙</span>
+            <div>
+              <div class="contact-link-text">github.com/ashjacobgeorge</div>
+              <div class="contact-link-sub">Projects & code</div>
+            </div>
+          </a>
+          <a href="tel:9197622402" class="contact-link">
+            <span class="contact-link-icon">📞</span>
+            <div>
+              <div class="contact-link-text">919-762-2402</div>
+              <div class="contact-link-sub">Fayetteville, NC</div>
+            </div>
+          </a>
+        </div>
+      </div>
+      <div class="website-soon">
+        <div class="website-soon-icon">🚧</div>
+        <h3>Portfolio Website</h3>
+        <p>You're looking at it! This page is hosted on<br><strong style="color:white;">ashjacobgeorge.github.io</strong></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-text">
+    Built with HTML · Hosted on GitHub Pages ·
+    <a href="https://github.com/ashjacobgeorge">github.com/ashjacobgeorge</a>
+  </div>
+</footer>
+
+<script>
+  // Scroll fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
